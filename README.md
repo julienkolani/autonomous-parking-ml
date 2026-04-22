@@ -1,55 +1,26 @@
 # Autonomous Parking ML
 
-A real-world autonomous parallel parking system using sensor fusion and machine learning. The project reads data from an MPU6050 accelerometer and ADC distance sensors mounted on a vehicle, collects timestamped CSV datasets from real parking sessions, and trains a scikit-learn classification model to predict the vehicle's parking maneuver state. The core guidance logic is implemented as the ALAGO (Autonomous Lateral Guidance Optimization) algorithm.
+Système de créneau automatique pour véhicule utilisant la fusion de capteurs et le machine learning.
 
-## Features
+## Présentation
 
-- Real sensor data acquisition from MPU6050 (I2C accelerometer) and ADC distance sensors
-- Data collection pipeline with timestamped CSV output per session
-- scikit-learn model training and persistence (`model_train.pkl`)
-- ALAGO algorithm for autonomous lateral parking guidance
-- Vehicle movement and regulation control scripts
-- Prediction verification utilities
+Collecte de données réelles depuis un accéléromètre MPU6050 et des capteurs de distance ADC. Implémentation de l'algorithme ALAGO (Autonomous Lateral Guidance Optimization) pour détecter et exécuter les manœuvres de créneau. Un modèle scikit-learn entraîné prédit l'état de la manœuvre en temps réel.
 
-## Tech Stack
+## Fonctionnalités
 
-- Python 3
-- scikit-learn (machine learning)
-- pandas / numpy (data processing)
-- RPi.GPIO / smbus (Raspberry Pi sensor interfaces)
-- pickle (model serialization)
+- Collecte de données multi-capteurs (accéléromètre, distance, servo)
+- 30+ fichiers CSV de sessions réelles
+- Algorithme ALAGO de guidage latéral autonome
+- Modèle scikit-learn entraîné (model_train.pkl)
 
-## Setup
+## Stack technique
 
-1. Install dependencies:
-   ```bash
-   pip install scikit-learn pandas numpy smbus2
-   ```
-2. Collect sensor data (run on a Raspberry Pi with connected sensors):
-   ```bash
-   python collect_data.py
-   ```
-3. Train the model:
-   ```bash
-   python collecte_donnees.py
-   ```
-4. Run the parking algorithm:
-   ```bash
-   python ALAGO.py
-   ```
+- Python, scikit-learn, NumPy
+- Matériel : MPU6050, capteurs ADC, servo
 
-## Project Structure
+## Utilisation
 
-```
-ALAGO.py / ALAGO_v2.py      # Core parking guidance algorithm
-collecte_donnees.py          # Data collection and model training
-collect_data.py              # Raw sensor data capture
-acquisition_acceleration.py  # MPU6050 accelerometer interface
-acquisition_angle.py         # Angle computation from sensor data
-calcul_distance.py           # Distance sensor processing
-mouvement_voiture.py         # Vehicle movement control
-regulation.py                # Closed-loop regulation
-verification_predict.py      # Model prediction verification
-collect_*.csv                # Real sensor datasets from parking sessions
-model_train.pkl              # Trained scikit-learn model
+```bash
+pip install -r requirements.txt
+python ALAGO_v2.py
 ```
